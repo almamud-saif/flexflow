@@ -210,8 +210,8 @@ function OnboardingTour({ user, close, go }) {
   const [step, setStep] = useState(0);
   const steps = user.role === "CLIENT" ? [
     ["Welcome to FlexFlow", "Post a job in plain words. AI refines it into a professional brief."],
-    ["Review your shortlist", "Candidates are ranked with explainable match scores, newcomers included fairly."],
-    ["Safe contracts", "Budget sits in escrow and releases only when you approve the work."],
+    ["Review your shortlist", "Freelancers are shown with easy match scores, and newcomers get a fair chance."],
+    ["Safe contracts", "Your money is kept safe and is paid only when you approve the work."],
   ] : [
     ["Welcome to FlexFlow", "No bidding wars. Matched jobs invite you directly."],
     ["Browse and reach out", "See open jobs with your match %, message clients, express interest."],
@@ -319,7 +319,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
             <button className="btn outline big" onClick={start}>Find work</button>
           </div>
           <div className="hero-points">
-            <span>✓ No bidding wars</span><span>✓ Escrow protected payments</span><span>✓ Newcomers get a fair chance</span>
+            <span>✓ No bidding wars</span><span>✓ Safe payments, held until work is done</span><span>✓ Newcomers get a fair chance</span>
           </div>
           {stats && (
             <div className="hero-stats">
@@ -428,7 +428,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
           <div className="feature audience">
             <div className="feature-icon">▤</div><h3>For clients</h3>
             <p>Post in plain words, AI writes the brief, matched freelancers get exclusive
-              invitations. Escrow keeps your budget safe until you approve the work.</p>
+              invitations. Your money is kept safe until you approve the work.</p>
             <button className="btn primary" onClick={start}>Post a job</button>
           </div>
           <div className="feature audience">
@@ -439,7 +439,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
           </div>
         </div>
         <div className="trust-strip">
-          <span>🔒 Escrow protected payments</span><span>★ Verified reviews</span>
+          <span>🔒 Safe payments, held until work is done</span><span>★ Verified reviews</span>
           <span>⚖ Explainable match scores</span><span>✉ Direct messaging</span>
         </div>
       </section>
@@ -453,7 +453,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
           <div className="feature"><div className="feature-icon">⚡</div><h3>First to accept invites</h3>
             <p>Speed matters. Matched freelancers receive an exclusive invitation. The first to accept locks the contract instantly.</p></div>
           <div className="feature"><div className="feature-icon">⚖</div><h3>Equitable opportunity</h3>
-            <p>Our interleaving algorithm mixes top rated pros with rising talent, so skilled newcomers are seen, not buried.</p></div>
+            <p>We mix top rated freelancers with new talent, so skilled newcomers are seen, not hidden.</p></div>
         </div>
       </section>
 
@@ -462,7 +462,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
         <div className="grid3">
           <div className="step"><span>01</span><h3>Post a smart job</h3><p>Draft your requirement in plain words and let AI refine it into a brief that attracts the right talent.</p></div>
           <div className="step"><span>02</span><h3>Review your shortlist</h3><p>See candidates ranked by skill, rating, budget fit and availability, each with a clear match explanation.</p></div>
-          <div className="step"><span>03</span><h3>Instant contract</h3><p>Send invitations. The moment a freelancer accepts, the contract is live and the budget is held in escrow.</p></div>
+          <div className="step"><span>03</span><h3>Instant contract</h3><p>Send invitations. The moment a freelancer accepts, the contract is live and the money is kept safe.</p></div>
         </div>
       </section>
 
@@ -498,7 +498,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
         <div className="faq">
           {[["How is this different from Upwork or Fiverr?", "There is no bidding and no gig catalogue. A client posts a job, AI refines the brief, and the best matched freelancers receive an exclusive invitation. First to accept starts the contract."],
             ["I am new. Will I ever get work?", "Yes. Rising Talent is interleaved into every shortlist, and newcomers are scored on skill and portfolio evidence, not punished for having no platform history."],
-            ["How does payment stay safe?", "The budget is held in escrow when the contract starts and released only when the client approves the submitted work."],
+            ["How does payment stay safe?", "The money is kept safe when the work starts and is paid only when the client approves the finished work."],
             ["What does the AI actually do?", "A free LLM refines short job drafts into professional briefs and extracts required skills. Ranking itself is a transparent, explainable score, not a black box."]].map(([q, a]) => (
             <details key={q}><summary>{q}</summary><p>{a}</p></details>
           ))}
@@ -525,7 +525,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
               <li><strong>Sign in</strong> with the demo client account above, or create your own free account.</li>
               <li>Press <strong>Post a job</strong> and write your job in a few simple words. AI will turn it into a clear brief.</li>
               <li>FlexFlow shows <strong>matched freelancers</strong> with a score you can understand. Send an invitation.</li>
-              <li>The <strong>first freelancer to accept</strong> starts the contract. Money stays safe in escrow until the work is done.</li>
+              <li>The <strong>first freelancer to accept</strong> starts the contract. Money stays safe with FlexFlow until the work is done.</li>
               <li>Chat inside FlexFlow, check the delivered work, then release the payment.</li>
             </ol>
             <h3>If you want work (freelancer)</h3>
@@ -534,15 +534,16 @@ function Landing({ go, user, showToast, dark, setDark }) {
               <li>Complete your profile and skills so matching can find you. Newcomers also get a fair chance here.</li>
               <li>When an invitation comes, read the job and <strong>accept quickly</strong>. First to accept gets the contract.</li>
               <li>Do the work, chat with the client, and deliver from the contract page.</li>
-              <li>When the client approves, the escrow money goes to your wallet.</li>
+              <li>When the client approves, the money goes to your wallet.</li>
             </ol>
             <h3>বাংলায় সহজ করে</h3>
             <ol className="guide-steps">
               <li>শুধু দেখতে চাইলে <strong>Sign in</strong> চেপে <strong>client / demo12345</strong> অথবা <strong>freelancer / demo12345</strong> দিয়ে ঢোকো।</li>
               <li><strong>Client হলে:</strong> Post a job চেপে সহজ ভাষায় কাজটা লেখো, AI সেটাকে সুন্দর brief বানিয়ে দেবে। তারপর matched freelancer-দের invitation পাঠাও।</li>
               <li><strong>Freelancer হলে:</strong> profile আর skill ঠিক করে রাখো। Invitation এলে তাড়াতাড়ি accept করো, যে আগে accept করবে কাজটা তার।</li>
-              <li>টাকা <strong>escrow</strong>-তে নিরাপদে থাকে। কাজ শেষ করে client approve করলেই payment ছাড়া হয়।</li>
+              <li>টাকা FlexFlow-র কাছে নিরাপদে থাকে। কাজ শেষ করে client approve করলেই payment ছাড়া হয়।</li>
             </ol>
+            <p><a className="btn primary" href="/FlexFlow-User-Guide.pdf" target="_blank" rel="noopener">Download the user guide PDF</a></p>
             <img className="guide-shot" src="/guide-landing.png" alt="Screenshot of the FlexFlow home page" />
             <p>Developed by Md. Al Mamud</p>
           </div>
@@ -552,7 +553,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
         <div><button className="logo light logo-btn" onClick={() => go("home")}>flex<span>flow</span></button>
           <p>The intelligent marketplace where top talent meets ambitious clients.</p></div>
         <div><h4>Platform</h4><p>Find work</p><p>Hire talent</p><p>Fair matching</p></div>
-        <div><h4>Trust</h4><p>Escrow payments</p><p>Explainable scores</p><p>Reviews</p></div>
+        <div><h4>Trust</h4><p>Safe payments</p><p>Easy to understand scores</p><p>Reviews</p></div>
         <div><h4>Developer</h4><p>Developed by Md. Al Mamud</p><p>&copy; 2026 Md. Al Mamud</p></div>
       </footer>
     </div>
@@ -1090,7 +1091,7 @@ function Opportunities({ go, showToast }) {
   const respond = async (inv, action) => {
     try {
       const res = await api(`/invitations/${inv.id}/respond/`, { method: "POST", body: { action } });
-      if (action === "accept") { showToast("Contract started. Budget is held in escrow."); go("workspace", res.job.id); }
+      if (action === "accept") { showToast("Contract started. Money is kept safe."); go("workspace", res.job.id); }
       else { showToast("Invitation declined."); load(); }
     } catch (e) { showToast(e.message); load(); }
   };
@@ -1155,7 +1156,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
   const doReview = async (action) => {
     try {
       await api(`/jobs/${job.id}/review/`, { method: "POST", body: { action, note } });
-      showToast(action === "approve" ? "Approved. Payment released from escrow." : "Revision requested.");
+      showToast(action === "approve" ? "Approved. Payment sent to the freelancer." : "Revision requested.");
       load();
     } catch (e) { showToast(e.message); }
   };
@@ -1196,7 +1197,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
           {job.deadline ? ` · Deadline ${job.deadline}` : ""}</p></div>
         <div className="job-side"><strong className="big-money">{money(job.budget)}</strong>
           <span className={`status st-${job.status}`}>{STATUS_LABEL[job.status]}</span>
-          {job.escrow_held && <small>🔒 Held in escrow</small>}</div></div>
+          {job.escrow_held && <small>🔒 Money kept safe</small>}</div></div>
 
       <div className="progress">
         {["Open", "Active", "Review", "Done"].map((label, i) => (
@@ -1211,7 +1212,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
             <div className="chips small">{job.skill_names.map((s) => <span key={s} className="chip">{s}</span>)}</div></div>
 
           {isClient && job.invitations.length > 0 && (
-            <div className="card"><h3>Candidate tracker</h3>
+            <div className="card"><h3>Freelancers for this job</h3>
               {job.invitations.map((inv) => (
                 <div key={inv.id} className="tracker-row"><Avatar name={inv.freelancer_name} size={34} />
                   <span>{inv.freelancer_name}</span><span>{Math.round(inv.match_score)}% match</span>
@@ -1237,7 +1238,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
           )}
 
           {(job.milestones || []).length > 0 && (
-            <div className="card"><h3>Milestones</h3>
+            <div className="card"><h3>Parts of the work</h3>
               {job.milestones.map((m) => (
                 <div key={m.id} className="tracker-row">
                   <span>{m.status === "RELEASED" ? "✓" : "◷"} {m.title}</span>
@@ -1253,23 +1254,23 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
                   {isClient && m.status === "PENDING" && (
                     <button className="btn primary" onClick={async () => {
                       try { await api(`/milestones/${m.id}/release/`, { method: "POST" });
-                        showToast("Milestone released to freelancer wallet."); load(); }
+                        showToast("Payment for this part sent to the freelancer."); load(); }
                       catch (e) { showToast(e.message); }
                     }}>Release</button>)}
                 </div>
               ))}</div>
           )}
           {(isClient || isFreelancer) && ["ACTIVE", "IN_REVIEW", "REVISION", "INVITED"].includes(job.status) && (
-            <div className="card form-card"><h3>{isFreelancer ? "Propose extra work / milestone" : "Add milestone"}</h3>
+            <div className="card form-card"><h3>{isFreelancer ? "Ask for extra work" : "Add a part of the work"}</h3>
               <p className="muted">Split the budget into stages and release each part as work lands.</p>
               <div className="row">
-                <input className="search" placeholder="Milestone title, e.g. Homepage done"
+                <input className="search" placeholder="Name of this part, e.g. Homepage done"
                   value={milestone.title} onChange={(e) => setMilestone({ ...milestone, title: e.target.value })} />
                 <input className="rate-input" type="number" placeholder="$"
                   value={milestone.amount} onChange={(e) => setMilestone({ ...milestone, amount: e.target.value })} />
                 <button className="btn primary" onClick={async () => {
                   try { await api(`/jobs/${job.id}/milestones/`, { method: "POST", body: milestone });
-                    setMilestone({ title: "", amount: "" }); showToast(isFreelancer ? "Extra work proposed to client." : "Milestone added."); load(); }
+                    setMilestone({ title: "", amount: "" }); showToast(isFreelancer ? "Extra work proposed to client." : "Work part added."); load(); }
                   catch (e) { showToast(e.message); }
                 }}>Add</button>
               </div></div>
@@ -1277,7 +1278,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
 
           <div className="card"><h3>Workroom</h3>
             <p className="muted">Everything for this contract in one place:
-              brief, milestones, submissions, interviews and disputes.</p>
+              job details, work parts, finished work, interviews and problems.</p>
             <div className="chips">
               <span className="chip">{job.contract_type === "HOURLY" ? `Hourly ${money(job.hourly_rate)}/hr` : "Fixed price"}</span>
               <span className="chip">{(job.milestones || []).length} milestones</span>
@@ -1369,7 +1370,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
           )}
           {job.status === "COMPLETED" && (isClient || isFreelancer) && (
             <div className="card form-card"><h3>🎉 Project completed</h3>
-              <p className="muted">Payment released from escrow. Leave a review to help the community.</p>
+              <p className="muted">Payment sent to the freelancer. Leave a review to help the community.</p>
               <label>Rating<select value={rating} onChange={(e) => setRating(Number(e.target.value))}>
                 {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)} ({n})</option>)}</select></label>
               <label>Comment<textarea rows="3" value={comment} onChange={(e) => setComment(e.target.value)}
@@ -1410,9 +1411,9 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
             }}>⬇ Download invoice</button>
             {isClient && ["ACTIVE", "IN_REVIEW", "REVISION"].includes(job.status) && (
               <button className="btn outline full" onClick={async () => {
-                if (!(await askModal({ title: "Cancel contract and refund escrow to your wallet?", type: "confirm", confirmText: "Cancel contract", danger: true }))) return;
+                if (!(await askModal({ title: "Cancel this work and return the money to your wallet?", type: "confirm", confirmText: "Cancel contract", danger: true }))) return;
                 try { await api(`/jobs/${job.id}/cancel-ghost/`, { method: "POST" });
-                  showToast("Contract cancelled, escrow refunded."); load(); }
+                  showToast("Work cancelled, money returned."); load(); }
                 catch (e) { showToast(e.message); }
               }}>Cancel + refund (freelancer inactive)</button>)}
             {isClient && ["COMPLETED", "CANCELLED"].includes(job.status) && (
@@ -1434,7 +1435,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
             <p>Budget <strong>{money(job.budget)}</strong></p>
             <p>Experience <strong>{job.experience_level}</strong></p>
             <p>Revisions left <strong>{job.revisions_remaining}</strong></p>
-            <p>Escrow <strong>{job.escrow_held ? "Held" : job.status === "COMPLETED" ? "Released" : "Not started"}</strong></p>
+            <p>Payment safety <strong>{job.escrow_held ? "Held" : job.status === "COMPLETED" ? "Paid out" : "Not started"}</strong></p>
           </div>
         </div>
       </div>
@@ -1564,7 +1565,7 @@ function Services({ user, go, showToast }) {
     try {
       const job = await api(`/services/${svc.id}/order/`,
         { method: "POST", body: { tier: tier.name, requirements } });
-      showToast("Order placed. Contract is active and escrow is held.");
+      showToast("Order placed. Work has started and the money is kept safe.");
       go("workspace", job.id);
     } catch (e) { showToast(e.message); }
   };
@@ -1584,7 +1585,7 @@ function Services({ user, go, showToast }) {
   return (
     <div>
       <div className="page-head"><div><h1>Service packages</h1>
-        <p className="muted">Fixed-price services with Basic, Standard and Premium tiers. Order in one click, escrow protects both sides.</p></div></div>
+        <p className="muted">Fixed-price services with Basic, Standard and Premium tiers. Order in one click, the safe payment protects both sides.</p></div></div>
       <div className="filter-bar">
         <input className="search" value={q} onChange={(e) => setQ(e.target.value)}
           placeholder="Search services..." onKeyDown={(e) => e.key === "Enter" && load()} />
@@ -2108,7 +2109,7 @@ function Profile({ user, setUser, showToast }) {
 }
 
 const QUIZ_BANK = [
-  ["What does a good deliverable always include?", ["Clear notes on how to use it", "Only raw files", "No explanation"], 0],
+  ["What should finished work always include?", ["Clear notes on how to use it", "Only raw files", "No explanation"], 0],
   ["A client asks for a change mid-contract. Best first step?", ["Ignore it", "Confirm scope and timeline in writing", "Start over silently"], 1],
   ["Which habit builds the best rating?", ["Missing deadlines", "Clear updates and on-time delivery", "Never messaging"], 1],
 ];
@@ -2197,13 +2198,13 @@ function Wallet({ user, showToast }) {
   useEffect(() => { api("/transactions/").then(setTxns).catch(() => {}); }, []);
   return (
     <div>
-      <div className="page-head"><div><h1>Wallet</h1><p className="muted">Escrow holds and releases for your contracts.</p></div></div>
+      <div className="page-head"><div><h1>Wallet</h1><p className="muted">Money kept safe, paid out, and returned for your work.</p></div></div>
       <div className="stat-grid">
         <div className="stat-card"><small>Wallet balance</small><strong>{money(user.wallet_balance)}</strong></div>
         <div className="stat-card"><small>Transactions</small><strong>{txns.length}</strong></div>
       </div>
-      <div className="card form-card"><h3>Add funds (sandbox gateway)</h3>
-        <p className="muted">Test checkout like SSLCommerz/aamarPay sandbox: bKash, Nagad or card.
+      <div className="card form-card"><h3>Add money (demo payment)</h3>
+        <p className="muted">This is a demo payment, like bKash, Nagad or card. No real money is used.
           No real money moves. Live mode needs merchant documents.</p>
         <div className="row">
           <input className="rate-input" type="number" placeholder="Amount $" value={amount}
@@ -2217,36 +2218,36 @@ function Wallet({ user, showToast }) {
           <button className="btn primary" onClick={async () => {
             try { const intent = await api("/payments/checkout/",
               { method: "POST", body: { amount, method, phone } });
-              setPending(intent); showToast("Sandbox checkout created."); }
+              setPending(intent); showToast("Demo payment started."); }
             catch (e) { showToast(e.message); }
           }}>Start checkout</button>
         </div>
         {pending && (
           <div className="submission"><strong>Gateway checkout · {pending.method}</strong>
             <p>Transaction {pending.tran_id} · {money(pending.amount)} · {pending.status}</p>
-            <p className="muted">Sandbox OTP sent to {phone || "your number"} — use <strong>123456</strong> (demo only).</p>
+            <p className="muted">Demo code sent to {phone || "your number"} — use <strong>123456</strong> (demo only).</p>
             <input className="rate-input" placeholder="OTP" value={otp}
               onChange={(e) => setOtp(e.target.value)} />
             <div className="row">
               <button className="btn primary" onClick={async () => {
-                if (otp !== "123456") return showToast("Wrong OTP. Sandbox OTP is 123456.");
+                if (otp !== "123456") return showToast("Wrong code. The demo code is 123456.");
                 try { await api("/payments/confirm/", { method: "POST",
                   body: { tran_id: pending.tran_id, result: "success" } });
                   setPending(null); showToast("Payment successful. Wallet updated, refresh to see balance."); }
                 catch (e) { showToast(e.message); }
-              }}>Pay now (sandbox success)</button>
+              }}>Pay now (demo)</button>
               <button className="btn outline" onClick={async () => {
                 await api("/payments/confirm/", { method: "POST",
                   body: { tran_id: pending.tran_id, result: "fail" } });
-                setPending(null); showToast("Payment failed in sandbox.");
+                setPending(null); showToast("Demo payment failed.");
               }}>Simulate failure</button>
             </div></div>
         )}
       </div>
       <WithdrawCard showToast={showToast} />
       <AnalyticsCard />
-      <div className="card"><h3>Money flow</h3>
-        {[["Escrow held", "ESCROW_HOLD"], ["Released", "ESCROW_RELEASE"], ["Refunded", "REFUND"]].map(([label, kind]) => {
+      <div className="card"><h3>Where the money went</h3>
+        {[["Money kept safe", "ESCROW_HOLD"], ["Paid out", "ESCROW_RELEASE"], ["Money returned", "REFUND"]].map(([label, kind]) => {
           const total = txns.filter((t) => t.kind === kind).reduce((a, t) => a + Number(t.amount), 0);
           return <div key={kind} className="score-bar"><span>{label}</span>
             <div className="match-bar"><div style={{ width: `${Math.min(100, total / 10)}%` }} /></div>
@@ -2254,10 +2255,10 @@ function Wallet({ user, showToast }) {
         })}
       </div>
       <div className="card">
-        {txns.length === 0 && <p className="muted">No transactions yet. Escrow is held when a contract starts and released on approval.</p>}
+        {txns.length === 0 && <p className="muted">No money records yet. Money is kept safe when work starts and paid when the client approves.</p>}
         {txns.map((t) => (
           <div key={t.id} className="tracker-row">
-            <span>{t.kind === "ESCROW_HOLD" ? "🔒 Escrow held" : t.kind === "ESCROW_RELEASE" ? "✓ Escrow released" : "Refund"}</span>
+            <span>{t.kind === "ESCROW_HOLD" ? "🔒 Money kept safe" : t.kind === "ESCROW_RELEASE" ? "✓ Money paid out" : "Refund"}</span>
             <span>Job #{t.job}</span><strong>{money(t.amount)}</strong>
             <small>{new Date(t.created_at).toLocaleString()}</small></div>
         ))}
