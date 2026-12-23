@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { api } from "./lib/api.js";
+import { api, BASE } from "./lib/api.js";
 
 const money = (v) => `$${Number(v || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 const timeAgo = (iso) => {
@@ -1332,7 +1332,7 @@ function Workspace({ jobId, user, go, goBack, showToast, onEdit }) {
               }}>🎥 Schedule interview</button>)}
             <button className="btn outline full" onClick={async () => {
               const token = localStorage.getItem("flexflow_token");
-              const res = await fetch(`http://127.0.0.1:8000/api/jobs/${job.id}/invoice/`,
+              const res = await fetch(`${BASE}/jobs/${job.id}/invoice/`,
                 { headers: { Authorization: `Token ${token}` } });
               const blob = await res.blob();
               const a = document.createElement("a");
