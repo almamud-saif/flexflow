@@ -1,6 +1,22 @@
 export const BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
+let pendingRequests = 0;
+function notifyLoading() {
+  window.dispatchEvent(new CustomEvent("flexflow-loading", { detail: pendingRequests }));
+}
+
 export async function api(path, { method = "GET", body, form } = {}) {
+  pendingRequests += 1;
+  notifyLoading();
+  try {
+    return await apiRequest(path, { method, body, form });
+  } finally {
+    pendingRequests = Math.max(0, pendingRequests - 1);
+    notifyLoading();
+  }
+}
+
+async function apiRequest(path, { method = "GET", body, form } = {}) {
   const token = localStorage.getItem("flexflow_token");
   const headers = {};
   if (token) headers.Authorization = `Token ${token}`;

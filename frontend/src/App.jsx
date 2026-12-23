@@ -45,6 +45,35 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [ask, setAsk] = useState(null);
   const [askValue, setAskValue] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [slowLoading, setSlowLoading] = useState(false);
+  useEffect(() => {
+    let showTimer, slowTimer;
+    const onLoading = (e) => {
+      if (e.detail > 0) {
+        clearTimeout(showTimer); clearTimeout(slowTimer);
+        showTimer = setTimeout(() => setLoading(true), 700);
+        slowTimer = setTimeout(() => setSlowLoading(true), 4000);
+      } else {
+        clearTimeout(showTimer); clearTimeout(slowTimer);
+        setLoading(false); setSlowLoading(false);
+      }
+    };
+    window.addEventListener("flexflow-loading", onLoading);
+    return () => window.removeEventListener("flexflow-loading", onLoading);
+  }, []);
+  const loadingPopup = loading && (
+    <div className="loading-overlay" role="status" aria-live="polite">
+      <div className="loading-card">
+        <div className="loading-spinner" aria-hidden="true"></div>
+        <h2>{slowLoading ? "The server is waking up" : "Loading FlexFlow"}</h2>
+        <p>{slowLoading
+          ? "This free demo sleeps when nobody visits. The first load can take up to a minute, then everything becomes fast. Please wait a little, it has not stopped."
+          : "Please wait a moment."}</p>
+        <p className="loading-bn">একটু অপেক্ষা করো, server জাগছে। প্রথমবার খুলতে একটু সময় লাগতে পারে, তারপর সব fast হবে।</p>
+      </div>
+    </div>
+  );
   useEffect(() => {
     const onAsk = (e) => { setAsk(e.detail); setAskValue(e.detail.initial || ""); };
     window.addEventListener("flexflow-ask", onAsk);
@@ -124,6 +153,7 @@ export default function App() {
         </div>
       )}
       {toast && <div className="toast">{toast}</div>}
+      {loadingPopup}
         {page === "auth" && !user
           ? <AuthPage onAuth={onAuth} go={go} showToast={showToast} />
           : <Landing go={go} user={user} showToast={showToast} dark={dark} setDark={setDark} />}
@@ -155,6 +185,7 @@ export default function App() {
         </div>
       )}
       {toast && <div className="toast">{toast}</div>}
+      {loadingPopup}
       <Sidebar user={user} page={page} go={go} logout={logout} />
       {tour && <OnboardingTour user={user} close={() => { setTour(false); localStorage.setItem("flexflow_tour_done", "1"); }} go={go} />}
       <main className="main">
