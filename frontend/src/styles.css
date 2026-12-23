@@ -381,10 +381,10 @@ body.dark .ask-modal textarea,body.dark .ask-modal input{background:#1d2b26;colo
 
 .nav-guide-btn { background: none; border: none; cursor: pointer; font: inherit; color: inherit; padding: 0; }
 .guide-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 14px; }
-.guide-modal { background: var(--card, #fff); color: inherit; border-radius: 18px; max-width: 680px; width: 100%; padding: 24px; line-height: 1.65; }
+.guide-modal { background: var(--card, #fff); color: inherit; border-radius: 20px; max-width: 940px; width: 100%; padding: 36px 40px; line-height: 1.8; font-size: 17.5px; }
 .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .guide-steps { padding-left: 22px; }
-.guide-steps li { margin-bottom: 7px; }
+.guide-steps li { margin-bottom: 12px; }
 .guide-shot { width: 100%; border-radius: 12px; margin-top: 10px; }
 
 body.dark .guide-modal { background: #0c2a20; color: #ffffff; }
@@ -401,3 +401,7 @@ body.dark .guide-modal p, body.dark .guide-modal li { color: #eef7f1; }
 @keyframes flexflow-spin { to { transform: rotate(360deg); } }
 body.dark .loading-card { background: #0c2a20; color: #ffffff; }
 body.dark .loading-bn { color: #c2dccd; }
+
+.guide-modal h2 { font-size: 30px; }
+.guide-modal h3 { font-size: 21px; margin: 26px 0 10px; }
+@media (max-width: 640px) { .guide-modal { padding: 24px 20px; font-size: 16.5px; } .guide-modal h2 { font-size: 25px; } }
