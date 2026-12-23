@@ -68,9 +68,9 @@ export default function App() {
         <div className="loading-spinner" aria-hidden="true"></div>
         <h2>{slowLoading ? "The server is waking up" : "Loading FlexFlow"}</h2>
         <p>{slowLoading
-          ? "This free demo sleeps when nobody visits. The first load can take up to a minute, then everything becomes fast. Please wait a little, it has not stopped."
+          ? "Because this demo uses free hosting, the server sleeps when nobody visits, so the first load takes a little longer, up to a minute. Then everything becomes fast. Please wait a little, it has not stopped."
           : "Please wait a moment."}</p>
-        <p className="loading-bn">একটু অপেক্ষা করো, server জাগছে। প্রথমবার খুলতে একটু সময় লাগতে পারে, তারপর সব fast হবে।</p>
+        <p className="loading-bn">Free hosting ব্যবহার করা হয়েছে বলে প্রথমবার খুলতে একটু বেশি সময় লাগছে। একটু অপেক্ষা করো, server জাগলেই সব fast হয়ে যাবে।</p>
       </div>
     </div>
   );
