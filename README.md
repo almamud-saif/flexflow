@@ -1,5 +1,9 @@
 # FlexFlow — Intelligent Freelance Platform
 
+**Live demo:** https://flexflow-almamud.onrender.com  
+Demo login: `client / demo12345` or `freelancer / demo12345` (free hosting, first load may take up to a minute to wake up)
+
+
 FlexFlow is a freelance marketplace without bidding wars. A client writes a
 short job draft, a **free LLM** refines it into a professional brief and
 extracts the required skills, then a fair matching algorithm ranks freelancers
