@@ -484,6 +484,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
           <p>The intelligent marketplace where top talent meets ambitious clients.</p></div>
         <div><h4>Platform</h4><p>Find work</p><p>Hire talent</p><p>Fair matching</p></div>
         <div><h4>Trust</h4><p>Escrow payments</p><p>Explainable scores</p><p>Reviews</p></div>
+        <div><h4>Developer</h4><p>Developed by Md. Al Mamud</p><p>&copy; 2026 Md. Al Mamud</p></div>
       </footer>
     </div>
   );

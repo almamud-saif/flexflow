@@ -222,3 +222,12 @@ Before putting it on the public internet: set `DJANGO_DEBUG=0`, a strong
 PostgreSQL, connect a real payment gateway (for example Stripe Connect or a
 local gateway) instead of the simulated escrow wallet, and change all demo
 passwords.
+
+## Author
+
+**Md. Al Mamud**
+
+- GitHub: https://github.com/almamud-saif
+- Portfolio: https://mdalmamud.netlify.app
+
+Copyright (c) 2026 Md. Al Mamud. Released under the [MIT License](LICENSE); please keep the copyright notice when reusing this work.
