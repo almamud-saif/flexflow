@@ -389,3 +389,5 @@ body.dark .ask-modal textarea,body.dark .ask-modal input{background:#1d2b26;colo
 
 body.dark .guide-modal { background: #0c2a20; color: #ffffff; }
 body.dark .guide-modal p, body.dark .guide-modal li { color: #eef7f1; }
+
+.theme-btn { width: auto; min-width: 86px; height: 40px; border-radius: 999px; padding: 0 16px; white-space: nowrap; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }

@@ -258,7 +258,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
           <a href="#categories">Categories</a><a href="#jobs">Open jobs</a><a href="#talent">Top talent</a><a href="#how">How it works</a><a href="#fair">Fair matching</a><button className="nav-guide-btn" onClick={() => setShowGuide(true)}>User guide</button>
         </nav>
         <div className="nav-actions">
-          <button className="icon-btn" title="Toggle dark mode"
+          <button className="icon-btn theme-btn" title="Toggle dark mode"
             onClick={() => setDark(!dark)}>{dark ? "☀ Light" : "◐ Dark"}</button>
           {user
             ? <button className="btn primary" onClick={() => go("dashboard")}>Open dashboard</button>
@@ -707,7 +707,7 @@ function Topbar({ user, go, goBack, dark, setDark, showToast }) {
       <div><strong>{user.role === "CLIENT" ? "Client workspace" : "Freelancer workspace"}</strong>
         <small>{user.headline || user.location}</small></div>
       <div className="top-actions">
-        <button className="icon-btn" onClick={() => setDark(!dark)} title="Toggle dark mode">{dark ? "☀ Light" : "◐ Dark"}</button>
+        <button className="icon-btn theme-btn" onClick={() => setDark(!dark)} title="Toggle dark mode">{dark ? "☀ Light" : "◐ Dark"}</button>
         <button className="icon-btn bell-wrap" onClick={() => go("messages")} title="Messages">
           ✉{msgUnread > 0 && <span className="badge">{msgUnread}</span>}</button>
         <div className="bell-wrap">
