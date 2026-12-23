@@ -259,7 +259,7 @@ button.chip { cursor: pointer; }
 .quiz-options { display: grid; gap: 10px; margin: 18px 0; }
 .tip { color: var(--blue2); font-size: 13px; margin: 6px 0; }
 .clickable { cursor: pointer; }
-body.dark { --ink: #e8f0ea; --muted: #9db8ab; --line: #23463a; --bg: #071a14; }
+body.dark { --ink: #ffffff; --muted: #c2dccd; --line: #356552; --bg: #071a14; }
 body.dark .main, body.dark .landing { background: #071a14; color: var(--ink); }
 body.dark .card, body.dark .candidate, body.dark .job-row, body.dark .stat-card,
 body.dark .feature, body.dark .step, body.dark .category-card, body.dark .modal,
@@ -386,3 +386,6 @@ body.dark .ask-modal textarea,body.dark .ask-modal input{background:#1d2b26;colo
 .guide-steps { padding-left: 22px; }
 .guide-steps li { margin-bottom: 7px; }
 .guide-shot { width: 100%; border-radius: 12px; margin-top: 10px; }
+
+body.dark .guide-modal { background: #0c2a20; color: #ffffff; }
+body.dark .guide-modal p, body.dark .guide-modal li { color: #eef7f1; }
