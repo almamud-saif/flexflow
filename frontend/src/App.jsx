@@ -228,6 +228,7 @@ function Counter({ value }) {
 function Landing({ go, user, showToast, dark, setDark }) {
   const [stats, setStats] = useState(null);
   const [search, setSearch] = useState("");
+  const [showGuide, setShowGuide] = useState(false);
   useEffect(() => { api("/stats/").then(setStats).catch(() => {}); }, []);
   const start = () => go(user ? "dashboard" : "auth");
   const contactClient = async (job) => {
@@ -254,7 +255,7 @@ function Landing({ go, user, showToast, dark, setDark }) {
       <header className="nav">
         <button className="logo logo-btn" onClick={() => go("home")} title="FlexFlow home">flex<span>flow</span></button>
         <nav className="nav-links">
-          <a href="#categories">Categories</a><a href="#jobs">Open jobs</a><a href="#talent">Top talent</a><a href="#how">How it works</a><a href="#fair">Fair matching</a>
+          <a href="#categories">Categories</a><a href="#jobs">Open jobs</a><a href="#talent">Top talent</a><a href="#how">How it works</a><a href="#fair">Fair matching</a><button className="nav-guide-btn" onClick={() => setShowGuide(true)}>User guide</button>
         </nav>
         <div className="nav-actions">
           <button className="icon-btn" title="Toggle dark mode"
@@ -479,6 +480,43 @@ function Landing({ go, user, showToast, dark, setDark }) {
         <button className="btn primary big" onClick={start}>{user ? "Open dashboard" : "Create free account"}</button>
       </section>
 
+
+      {showGuide && (
+        <div className="guide-overlay" onClick={() => setShowGuide(false)}>
+          <div className="guide-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="guide-head">
+              <h2>How to use FlexFlow</h2>
+              <button className="btn ghost" onClick={() => setShowGuide(false)}>Close</button>
+            </div>
+            <p><strong>Just looking?</strong> Use a demo account, no sign up needed. Press <strong>Sign in</strong> and log in as <strong>client / demo12345</strong> to see the client side, or <strong>freelancer / demo12345</strong> to see the freelancer side.</p>
+            <h3>If you want to hire (client)</h3>
+            <ol className="guide-steps">
+              <li><strong>Sign in</strong> with the demo client account above, or create your own free account.</li>
+              <li>Press <strong>Post a job</strong> and write your job in a few simple words. AI will turn it into a clear brief.</li>
+              <li>FlexFlow shows <strong>matched freelancers</strong> with a score you can understand. Send an invitation.</li>
+              <li>The <strong>first freelancer to accept</strong> starts the contract. Money stays safe in escrow until the work is done.</li>
+              <li>Chat inside FlexFlow, check the delivered work, then release the payment.</li>
+            </ol>
+            <h3>If you want work (freelancer)</h3>
+            <ol className="guide-steps">
+              <li><strong>Sign in</strong> with the demo freelancer account above, or create your own free account.</li>
+              <li>Complete your profile and skills so matching can find you. Newcomers also get a fair chance here.</li>
+              <li>When an invitation comes, read the job and <strong>accept quickly</strong>. First to accept gets the contract.</li>
+              <li>Do the work, chat with the client, and deliver from the contract page.</li>
+              <li>When the client approves, the escrow money goes to your wallet.</li>
+            </ol>
+            <h3>বাংলায় সহজ করে</h3>
+            <ol className="guide-steps">
+              <li>শুধু দেখতে চাইলে <strong>Sign in</strong> চেপে <strong>client / demo12345</strong> অথবা <strong>freelancer / demo12345</strong> দিয়ে ঢোকো।</li>
+              <li><strong>Client হলে:</strong> Post a job চেপে সহজ ভাষায় কাজটা লেখো, AI সেটাকে সুন্দর brief বানিয়ে দেবে। তারপর matched freelancer-দের invitation পাঠাও।</li>
+              <li><strong>Freelancer হলে:</strong> profile আর skill ঠিক করে রাখো। Invitation এলে তাড়াতাড়ি accept করো, যে আগে accept করবে কাজটা তার।</li>
+              <li>টাকা <strong>escrow</strong>-তে নিরাপদে থাকে। কাজ শেষ করে client approve করলেই payment ছাড়া হয়।</li>
+            </ol>
+            <img className="guide-shot" src="/guide-landing.png" alt="Screenshot of the FlexFlow home page" />
+            <p>Developed by Md. Al Mamud</p>
+          </div>
+        </div>
+      )}
       <footer className="footer">
         <div><button className="logo light logo-btn" onClick={() => go("home")}>flex<span>flow</span></button>
           <p>The intelligent marketplace where top talent meets ambitious clients.</p></div>
@@ -1722,6 +1760,7 @@ function Messages({ user, showToast }) {
   const [thread, setThread] = useState([]);
   const [text, setText] = useState("");
   const [search, setSearch] = useState("");
+  const [showGuide, setShowGuide] = useState(false);
   const [replyTo, setReplyTo] = useState(null);
   const [partnerTyping, setPartnerTyping] = useState(false);
   const [recording, setRecording] = useState(false);

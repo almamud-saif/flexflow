@@ -378,3 +378,11 @@ body.dark a{color:#7dd3c8}
 .ask-modal .row{justify-content:flex-end;gap:10px}
 .btn.danger{background:#b3261e;color:#fff}
 body.dark .ask-modal textarea,body.dark .ask-modal input{background:#1d2b26;color:#f2ead8;border-color:#3a4a42}
+
+.nav-guide-btn { background: none; border: none; cursor: pointer; font: inherit; color: inherit; padding: 0; }
+.guide-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 14px; }
+.guide-modal { background: var(--card, #fff); color: inherit; border-radius: 18px; max-width: 680px; width: 100%; padding: 24px; line-height: 1.65; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.guide-steps { padding-left: 22px; }
+.guide-steps li { margin-bottom: 7px; }
+.guide-shot { width: 100%; border-radius: 12px; margin-top: 10px; }
